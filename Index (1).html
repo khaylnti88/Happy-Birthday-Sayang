@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Sayang 🤎 — 35 Tahun (26 Desember)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #F8F3EC;
+      --bg-beige: #EFE6D8;
+      --bg-card: #FCF9F4;
+      --ink-espresso: #3B281E;
+      --ink-mocha: #6E5141;
+      --accent-caramel: #A47551;
+      --border-soft: #DFD1BE;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Floating hearts animation */
+    .heart-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: #A47551;
+      opacity: 0;
+      animation: floatHeart linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.75) rotate(-8deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.35;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(18px) scale(1) rotate(8deg);
+        opacity: 0.28;
+      }
+      85% {
+        opacity: 0.16;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-14px) scale(0.9) rotate(-6deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+    }
+
+    .candle-stage {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .candle-flame {
+      width: 18px;
+      height: 30px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 75%, #fff6d6 0%, #f5b963 48%, #c77b38 100%);
+      box-shadow: 0 0 18px rgba(245, 185, 99, 0.85), 0 0 38px rgba(199, 123, 56, 0.45);
+      transform-origin: 50% 90%;
+      animation: flameFlicker 1.4s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-blown .candle-flame {
+      opacity: 0;
+      transform: scale(0.2) translateY(-8px);
+      pointer-events: none;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      35% { transform: rotate(3deg) scale(1.06, 0.96); }
+      70% { transform: rotate(-3deg) scale(0.95, 1.04); }
+    }
+
+    .candle-smoke {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(110, 81, 65, 0.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke-rise {
+      animation: smokeDrift 1.8s ease-out forwards;
+    }
+
+    @keyframes smokeDrift {
+      0% { transform: translateY(6px) translateX(0) scale(0.6); opacity: 0.55; }
+      50% { transform: translateY(-20px) translateX(8px) scale(1.25); opacity: 0.32; }
+      100% { transform: translateY(-48px) translateX(-6px) scale(1.9); opacity: 0; }
+    }
+
+    .candle-wick {
+      width: 2.5px;
+      height: 8px;
+      background: #3B281E;
+      border-radius: 2px;
+    }
+
+    .candle-wax {
+      width: 20px;
+      height: 58px;
+      border-radius: 8px 8px 6px 6px;
+      background: linear-gradient(90deg, #E8D7C0 0%, #FCF9F4 45%, #D5BEA2 100%);
+      border: 1px solid #CDB599;
+    }
+
+    .cake-dome {
+      width: 152px;
+      height: 36px;
+      border-radius: 24px 24px 12px 12px;
+      background: linear-gradient(180deg, #CFA57E 0%, #A47551 100%);
+      border: 1px solid #8D6242;
+      box-shadow: 0 10px 24px -12px rgba(59, 40, 30, 0.35);
+    }
+
+    .flame-glow {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+
+    .paper-card {
+      background: linear-gradient(180deg, #FCF9F4 0%, #F7EFE3 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 45px -24px rgba(59, 40, 30, 0.18);
+    }
+
+    .photo-frame {
+      background: #FCF9F4;
+      border: 1px solid #E3D6C5;
+      box-shadow: 0 14px 32px -18px rgba(59, 40, 30, 0.22);
+    }
+
+    /* Subtle equaliser bars for music widget */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background-color: #A47551;
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .paused .eq-bar {
+      animation-play-state: paused;
+      height: 5px !important;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#E4D3BE] selection:text-[#3B281E]">
+  <!-- Layar Pembuka dengan Tombol Buka -->
+  <div id="openingCover" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-gradient-to-br from-[#F8F3EC] via-[#EFE6D8] to-[#E2D0B7] transition-all duration-700">
+    <div class="paper-card max-w-lg w-full rounded-[2rem] p-8 sm:p-11 text-center">
+      <p class="text-xs uppercase tracking-[0.24em] text-[#8E6447] font-medium mb-3">26 Desember · 35 Tahun</p>
+      <h2 class="font-serif-editorial text-4xl sm:text-6xl font-semibold text-[#3B281E] leading-tight">
+        Happy Birthday, Sayang 🤎
+      </h2>
+      <p class="mt-4 text-sm sm:text-base text-[#5E4333] leading-relaxed">
+        Sebuah halaman kecil penuh cinta, doa, dan melodi lembut untukmu.
+      </p>
+      <button id="openSiteBtn" type="button" class="mt-8 inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#3B281E] text-[#FCF9F4] text-sm sm:text-base font-medium hover:bg-[#533A2C] transition-colors shadow-md">
+        <i data-lucide="mail-open" class="w-4 h-4"></i>
+        <span>Buka</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Hearts -->
+  <div id="heartLayer" class="heart-layer" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-[#3B281E] text-[#F8F3EC] text-sm shadow-lg transition-all"></div>
+
+  <!-- Top Navigation -->
+  <header id="siteHeader" class="sticky top-0 z-30 hidden backdrop-blur-md bg-[#F8F3EC]/85 border-b border-[#E4D6C3]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif-editorial text-xl sm:text-2xl font-semibold tracking-tight text-[#3B281E] flex items-center gap-2 shrink-0">
+        <span>35</span>
+        <span class="text-xs uppercase tracking-[0.22em] text-[#8A6246] font-sans font-medium">26 Des</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-[#6E5141]">
+        <a href="#surat" class="hover:text-[#3B281E] transition-colors">Surat Istri</a>
+        <a href="#anak" class="hover:text-[#3B281E] transition-colors">Pesan Anak</a>
+        <a href="#semangat" class="hover:text-[#3B281E] transition-colors">Penyemangat</a>
+        <a href="#doa" class="hover:text-[#3B281E] transition-colors">Doa &amp; Harapan</a>
+      </nav>
+      <button id="toggleHeartsBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border border-[#D4C1A8] bg-[#FCF9F4] text-[#5B4031] hover:bg-[#EFE6D8] transition-colors">
+        <i data-lucide="heart" class="w-3.5 h-3.5 text-[#A47551]"></i>
+        <span id="heartBtnLabel">Hati: Aktif</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 hidden">
+    <!-- Hero Section (Tanpa Foto) -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-12 md:pt-16 md:pb-16">
+      <div class="paper-card rounded-[2rem] overflow-hidden">
+        <div class="relative px-6 py-12 sm:px-12 sm:py-16 md:py-20 bg-gradient-to-br from-[#FCF9F4] via-[#F2E7D8] to-[#E3D1B9] text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FCF9F4]/90 border border-[#D8C4AA] text-xs tracking-[0.2em] uppercase text-[#7D583E] mb-6">
+            <span class="flame-glow">🕯️</span>
+            <span>26 Desember · Usia 35 Tahun</span>
+          </div>
+          <h1 class="font-serif-editorial text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.03] tracking-tight text-[#3B281E]">
+            Happy Birthday, Sayang 🤎
+          </h1>
+          <p class="mt-4 sm:mt-5 max-w-2xl mx-auto text-sm sm:text-lg text-[#5C4131] leading-relaxed">
+            Terima kasih sudah menjadi rumah paling teduh, pelukan paling menenangkan, dan alasan paling indah untuk terus bersyukur setiap hari.
+          </p>
+          <div class="mt-7 flex flex-col items-center">
+            <div id="candleUnit" class="candle-stage mb-2" aria-label="Lilin ulang tahun interaktif">
+              <span id="candleSmoke" class="candle-smoke" aria-hidden="true"></span>
+              <div id="candleFlame" class="candle-flame" aria-hidden="true"></div>
+              <div class="candle-wick" aria-hidden="true"></div>
+              <div class="candle-wax" aria-hidden="true"></div>
+              <div class="cake-dome -mt-1" aria-hidden="true"></div>
+            </div>
+            <p id="candleMessage" class="text-xs sm:text-sm font-medium text-[#5C4131] mb-3">
+              Klik “Tiup Lilin” atau tiup lewat mic untuk membuat permohonan di usia 35.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <button id="blowCandleBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#A47551] text-[#FCF9F4] text-sm font-medium hover:bg-[#8B6040] transition-colors shadow-sm">
+                <i data-lucide="wind" class="w-4 h-4"></i>
+                <span>Tiup Lilin</span>
+              </button>
+              <button id="micBlowBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FCF9F4] border border-[#D4C1A8] text-[#4B3427] text-sm font-medium hover:bg-[#EFE5D6] transition-colors">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+                <span id="micBtnLabel">Tiup via Mic</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#surat" class="px-6 py-3 rounded-full bg-[#3B281E] text-[#FCF9F4] text-sm font-medium hover:bg-[#533A2C] transition-colors">
+              Baca Surat Cinta
+            </a>
+            <a href="#doa" class="px-6 py-3 rounded-full bg-[#FCF9F4] border border-[#D4C1A8] text-[#4B3427] text-sm font-medium hover:bg-[#EFE5D6] transition-colors">
+              Doa Keluarga Kecil
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Milestones Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E3D5C2] bg-[#FCF9F4]">
+          <div class="px-6 py-4 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-[#EFE5D6] flex items-center justify-center text-[#8A6246] shrink-0">
+              <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[#8A6A56]">Tanggal Spesial</p>
+              <p class="text-sm font-semibold text-[#3B281E]">26 Desember</p>
+            </div>
+          </div>
+          <div class="px-6 py-4 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-[#EFE5D6] flex items-center justify-center text-[#8A6246] shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[#8A6A56]">Babak Baru</p>
+              <p class="text-sm font-semibold text-[#3B281E]">Genap 35 Tahun</p>
+            </div>
+          </div>
+          <div class="px-6 py-4 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-[#EFE5D6] flex items-center justify-center text-[#8A6246] shrink-0">
+              <i data-lucide="music" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-[#8A6A56]">Lagu Pengiring</p>
+              <p class="text-sm font-semibold text-[#3B281E]">Serta Mulia – Sal Priadi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surat Cinta dari Istri -->
+    <section id="surat" class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div class="paper-card rounded-[2rem] p-7 sm:p-12 relative">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+          <span class="text-xs uppercase tracking-[0.22em] text-[#8E6447] font-medium">Surat Cinta dari Istri</span>
+          <button id="copyLetterBtn" type="button" class="inline-flex items-center gap-1.5 text-xs px-3.5 py-1.5 rounded-full border border-[#D7C4AC] text-[#5D4131] hover:bg-[#EFE5D6] transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin Surat</span>
+          </button>
+        </div>
+
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#3B281E] mb-6">
+          Untukmu, di Usia 35 Tahun
+        </h2>
+
+        <div id="wifeLetterText" class="space-y-5 text-[15px] sm:text-[17px] leading-[1.85] text-[#4B3427]">
+          <p>Sayangku,</p>
+          <p>
+            Selamat ulang tahun yang ke-35. Di setiap 26 Desember, aku selalu merasa waktu melambat sebentar—memberiku ruang untuk memandangmu lebih lama dan menyadari betapa beruntungnya aku bisa berjalan sejauh ini bersamamu.
+          </p>
+          <p>
+            Terima kasih untuk semua lelah yang kamu simpan diam-diam demi memastikan dapur tetap mengepul, tawa anak kita tetap utuh, dan masa depan kita terasa mungkin. Kamu tidak pernah menuntut tepuk tangan, tapi di mataku dan anak kita, kamu adalah pahlawan yang paling nyata.
+          </p>
+          <p>
+            Di usia baru ini, semoga kamu tidak perlu selalu kuat sendirian. Ada pundakku, ada pelukan hangat dari buah hati kita, dan ada doa yang tidak pernah putus untukmu.
+          </p>
+          <p class="font-serif-editorial italic text-xl sm:text-2xl text-[#6E4A34] pt-2">
+            Selalu mencintaimu, hari ini dan seterusnya. 🤎
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pesan Manis dari Anak -->
+    <section id="anak" class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <div class="rounded-[2rem] bg-[#EFE5D6] border border-[#DECBAE] p-7 sm:p-11">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div class="w-16 h-16 rounded-2xl bg-[#FCF9F4] border border-[#DECBAE] flex items-center justify-center text-3xl shrink-0 shadow-sm">
+            🧸
+          </div>
+          <div class="space-y-3">
+            <span class="text-xs uppercase tracking-[0.22em] text-[#8A6246] font-semibold">Pesan Manis dari Anak untuk Ayah</span>
+            <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#3B281E]">
+              “Selamat Ulang Tahun, Ayah!”
+            </h2>
+            <p class="text-[15px] sm:text-[17px] leading-relaxed text-[#4D3628]">
+              Terima kasih ya, Ayah, sudah sering menggendongku saat capek, mengajak ku bermain sebelum tidur, dan bikin hari-hari kita selalu seru. Semoga Ayah sehat terus, nggak gampang capek, dan kita bisa jalan-jalan lagi bareng Ibu. Peluk paling kencang buat Ayah! 🤎
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kata-Kata Penyemangat untuk Suami -->
+    <section id="semangat" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs uppercase tracking-[0.22em] text-[#8E6447] font-medium">Ruang Penyemangat</span>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#3B281E] mt-2">
+          Untuk Hari-Hari yang Sedang Kamu Perjuangkan
+        </h2>
+        <p class="text-sm sm:text-base text-[#6E5141] mt-2">
+          Klik salah satu kartu atau acak pesan penyemangat kapan pun kamu butuh jeda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
+        <article class="paper-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-[0.16em] text-[#9A6B4A] mb-3">01 · Napas Panjang</span>
+            <p class="font-serif-editorial text-2xl text-[#3B281E] leading-snug">
+              “Kamu tidak harus menyelesaikan semuanya hari ini. Istirahat juga bagian dari melangkah.”
+            </p>
+          </div>
+          <p class="text-xs text-[#7D5E4B] mt-5">Pengingat lembut di tengah kesibukan</p>
+        </article>
+
+        <article class="paper-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-[0.16em] text-[#9A6B4A] mb-3">02 · Nilai Dirimu</span>
+            <p class="font-serif-editorial text-2xl text-[#3B281E] leading-snug">
+              “Keberhasilanmu tidak hanya diukur dari angka, tapi dari hangatnya hati yang kamu bawa pulang.”
+            </p>
+          </div>
+          <p class="text-xs text-[#7D5E4B] mt-5">Untuk kepala dan hati yang bekerja keras</p>
+        </article>
+
+        <article class="paper-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs uppercase tracking-[0.16em] text-[#9A6B4A] mb-3">03 · Rumahmu</span>
+            <p class="font-serif-editorial text-2xl text-[#3B281E] leading-snug">
+              “Apa pun hasil hari ini, pintu rumah ini selalu terbuka dengan senyum yang menunggumu.”
+            </p>
+          </div>
+          <p class="text-xs text-[#7D5E4B] mt-5">Janji kecil dari istri dan anakmu</p>
+        </article>
+      </div>
+
+      <div class="paper-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-[#8E6447] font-medium">Catatan Acak untuk Ayah</p>
+          <p id="encouragementQuote" class="font-serif-editorial italic text-2xl sm:text-3xl text-[#3B281E] mt-1">
+            “35 tahun adalah bukti bahwa kamu sudah melewati badai yang tak terhitung—dan semuanya membentukpribadi yang luar biasa.”
+          </p>
+        </div>
+        <button id="nextQuoteBtn" type="button" class="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#3B281E] text-[#FCF9F4] text-sm font-medium hover:bg-[#533A2C] transition-colors">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Pesan Berikutnya</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Doa dan Harapan untuk Keluarga Kecil -->
+    <section id="doa" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="paper-card rounded-[2rem] p-7 sm:p-12">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs uppercase tracking-[0.22em] text-[#8E6447] font-medium">Doa &amp; Harapan</span>
+          <h2 class="font-serif-editorial text-3xl sm:text-5xl font-semibold text-[#3B281E] mt-2">
+            Untuk Keluarga Kecil Kita
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-[#F8F3EC] border border-[#E5D7C4] p-5">
+            <p class="font-serif-editorial text-2xl font-semibold text-[#3B281E]">Sehat &amp; Panjang Umur</p>
+            <p class="text-sm text-[#614738] mt-1.5 leading-relaxed">
+              Semoga tubuhmu selalu dikuatkan, pikiranmu dijernihkan, dan langkahmu dijaga di setiap perjalanan.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F8F3EC] border border-[#E5D7C4] p-5">
+            <p class="font-serif-editorial text-2xl font-semibold text-[#3B281E]">Rezeki yang Lapang &amp; Berkah</p>
+            <p class="text-sm text-[#614738] mt-1.5 leading-relaxed">
+              Semoga setiap usaha membawa ketenangan, kecukupan, dan kebaikan yang bisa dibagikan kepada sesama.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F8F3EC] border border-[#E5D7C4] p-5">
+            <p class="font-serif-editorial text-2xl font-semibold text-[#3B281E]">Tumbuh Bersama Anak</p>
+            <p class="text-sm text-[#614738] mt-1.5 leading-relaxed">
+              Semoga kita selalu hadir di momen-momen kecil maupun besar anak kita dengan sabar dan penuh kasih.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-[#F8F3EC] border border-[#E5D7C4] p-5">
+            <p class="font-serif-editorial text-2xl font-semibold text-[#3B281E]">Cinta yang Tetap Hangat</p>
+            <p class="text-sm text-[#614738] mt-1.5 leading-relaxed">
+              Semoga di usia 35, 55, hingga menua nanti, kita tetap saling memilih dan saling menyapa dengan lembut.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Penutupan yang Menyentuh Hati -->
+    <section id="penutup" class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-28">
+      <div class="rounded-[2.25rem] bg-gradient-to-br from-[#3B281E] via-[#4D3426] to-[#6B4A36] text-[#FCF9F4] p-8 sm:p-14 text-center shadow-xl border border-[#7C5A44]/50">
+        <p class="text-xs uppercase tracking-[0.26em] text-[#E6D2B8] font-medium mb-3">
+          26 Desember · Catatan Terakhir dari Rumah
+        </p>
+        <h2 class="font-serif-editorial text-3xl sm:text-5xl font-semibold leading-tight">
+          Ke Mana Pun Langkahmu Pergi, Kami Selalu Pulang di Hatimu
+        </h2>
+        <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-lg text-[#F4EADF] leading-relaxed">
+          Selamat ulang tahun ke-35, Sayang. Di hari apa pun dunia terasa terlalu bising atau terlalu berat, ingatlah bahwa ada dua pasang mata yang menunggumu dengan bangga, dan satu hati yang tak pernah berhenti mendoakanmu.
+        </p>
+        <p class="mt-6 font-serif-editorial italic text-2xl sm:text-3xl text-[#E9D3B7]">
+          Dengan segenap cinta, istri dan buah hatimu. 🤎
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#top" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FCF9F4] text-[#3B281E] text-sm font-medium hover:bg-[#EFE5D6] transition-colors">
+            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+            <span>Kembali ke Atas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Player: Serta Mulia – Sal Priadi -->
+  <div id="musicDock" class="fixed bottom-4 inset-x-0 z-40 px-4 hidden">
+    <div id="musicWidget" class="max-w-xl mx-auto rounded-full bg-[#FCF9F4]/95 backdrop-blur-md border border-[#D7C3A8] shadow-xl px-4 py-2.5 flex items-center justify-between gap-3 paused">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="playMusicBtn" type="button" aria-label="Putar atau jeda musik pengiring" class="w-10 h-10 rounded-full bg-[#3B281E] text-[#FCF9F4] flex items-center justify-center shrink-0 hover:bg-[#543A2C] transition-colors">
+          <i id="playIcon" data-lucide="pause" class="w-4 h-4"></i>
+        </button>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-semibold text-[#3B281E] truncate">Serta Mulia – Sal Priadi</p>
+          <p id="musicStatus" class="text-[11px] text-[#7D5E4B] truncate">Autoplay aktif · Melodi lembut pengiring</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0 pr-1">
+        <div class="hidden sm:flex items-end gap-[3px] h-5" aria-hidden="true">
+          <span class="eq-bar h-2"></span>
+          <span class="eq-bar h-4"></span>
+          <span class="eq-bar h-3"></span>
+          <span class="eq-bar h-4"></span>
+        </div>
+        <span class="text-[11px] font-medium text-[#8A5E3E] px-2 py-0.5 rounded-full bg-[#EFE5D6]">
+          Audio Lokal
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      // Floating Hearts
+      const heartLayer = document.getElementById('heartLayer');
+      const toggleHeartsBtn = document.getElementById('toggleHeartsBtn');
+      const heartBtnLabel = document.getElementById('heartBtnLabel');
+      let heartsEnabled = true;
+
+      const heartGlyphs = ['🤎', '🤍', '♡'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart';
+        el.textContent = heartGlyphs[i % heartGlyphs.length];
+        el.style.left = (Math.random() * 94 + 2) + '%';
+        el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+        el.style.animationDuration = (Math.random() * 10 + 11) + 's';
+        el.style.animationDelay = -(Math.random() * 12) + 's';
+        heartLayer.appendChild(el);
+      }
+
+      toggleHeartsBtn.addEventListener('click', function () {
+        heartsEnabled = !heartsEnabled;
+        heartLayer.style.display = heartsEnabled ? 'block' : 'none';
+        heartBtnLabel.textContent = heartsEnabled ? 'Hati: Aktif' : 'Hati: Jeda';
+      });
+
+      // Toast helper
+      const toastBanner = document.getElementById('toastBanner');
+      let toastTimer = null;
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBanner.classList.add('hidden');
+        }, 2600);
+      }
+
+      // Copy love letter
+      const copyLetterBtn = document.getElementById('copyLetterBtn');
+      const wifeLetterText = document.getElementById('wifeLetterText');
+      copyLetterBtn.addEventListener('click', function () {
+        const text = wifeLetterText.innerText.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Surat cinta berhasil disalin 🤎');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Surat cinta berhasil disalin 🤎');
+        } catch (e) {
+          showToast('Tidak dapat menyalin otomatis');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Rotating encouragement quotes
+      const quotes = [
+        '“35 tahun adalah bukti bahwa kamu sudah melewati badai yang tak terhitung—dan semuanya membentuk pribadi yang luar biasa.”',
+        '“Nggak apa-apa kalau hari ini pelan. Yang penting kamu tetap pulang dengan hati yang utuh.”',
+        '“Terima kasih sudah menjadi ayah yang sabar dan suami yang selalu berusaha. Kami bangga padamu.”',
+        '“Semesta mungkin sibuk, tapi di rumah ini kamu selalu jadi prioritas utama.”',
+        '“Kamu tidak harus selalu sempurna untuk dicintai sebesar ini. Cukup jadi dirimu, dan kami sudah merasa cukup.”',
+        '“Setiap langkah kecil yang kamu usahakan hari ini sedang menanam teduh untuk masa depan anak kita.”'
+      ];
+      let quoteIdx = 0;
+      const quoteEl = document.getElementById('encouragementQuote');
+      document.getElementById('nextQuoteBtn').addEventListener('click', function () {
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        quoteEl.textContent = quotes[quoteIdx];
+      });
+
+      // Ambient Web Audio chime fallback for "Serta Mulia – Sal Priadi"
+      const playMusicBtn = document.getElementById('playMusicBtn');
+      const musicWidget = document.getElementById('musicWidget');
+      const musicStatus = document.getElementById('musicStatus');
+      let audioCtx = null;
+      let chimeTimer = null;
+      let isPlaying = false;
+
+      const chordNotes = [261.63, 329.63, 392.0, 493.88, 349.23, 440.0, 523.25, 392.0];
+      let noteStep = 0;
+
+      function playSoftNote(freq) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.25);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.5);
+      }
+
+      let autoplayArmed = true;
+
+      function startMelody() {
+        clearInterval(chimeTimer);
+        isPlaying = true;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(function () {});
+            }
+            playSoftNote(chordNotes[noteStep % chordNotes.length]);
+            noteStep++;
+            chimeTimer = setInterval(function () {
+              playSoftNote(chordNotes[noteStep % chordNotes.length]);
+              noteStep++;
+            }, 1700);
+          }
+        } catch (e) {
+          // Ignore audio restrictions silently
+        }
+        musicWidget.classList.remove('paused');
+        musicStatus.textContent = 'Memutar otomatis · Serta Mulia';
+        playMusicBtn.innerHTML = '<i data-lucide="pause" class="w-4 h-4"></i>';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function pauseMelody() {
+        clearInterval(chimeTimer);
+        isPlaying = false;
+        autoplayArmed = false;
+        musicWidget.classList.add('paused');
+        musicStatus.textContent = 'Dijeda · Klik putar untuk melodi lembut';
+        playMusicBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 ml-0.5"></i>';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      playMusicBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isPlaying) {
+          pauseMelody();
+        } else {
+          autoplayArmed = true;
+          startMelody();
+        }
+      });
+
+      function unlockAutoplay() {
+        if (!autoplayArmed || isPlaying) return;
+        startMelody();
+      }
+
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+        document.addEventListener(ev, unlockAutoplay, { once: true, passive: true });
+      });
+
+      // Opening cover 'Buka' button reveals site and starts music
+      const openingCover = document.getElementById('openingCover');
+      const openSiteBtn = document.getElementById('openSiteBtn');
+      const siteHeader = document.getElementById('siteHeader');
+      const mainContent = document.getElementById('top');
+      const musicDock = document.getElementById('musicDock');
+
+      openSiteBtn.addEventListener('click', function () {
+        openingCover.classList.add('opacity-0', 'pointer-events-none');
+        siteHeader.classList.remove('hidden');
+        mainContent.classList.remove('hidden');
+        musicDock.classList.remove('hidden');
+        autoplayArmed = true;
+        startMelody();
+        setTimeout(function () {
+          openingCover.classList.add('hidden');
+        }, 650);
+      });
+      // Interactive blowable candle
+      const candleUnit = document.getElementById('candleUnit');
+      const candleSmoke = document.getElementById('candleSmoke');
+      const blowCandleBtn = document.getElementById('blowCandleBtn');
+      const micBlowBtn = document.getElementById('micBlowBtn');
+      const micBtnLabel = document.getElementById('micBtnLabel');
+      const candleMessage = document.getElementById('candleMessage');
+
+      let candleLit = true;
+      let micStream = null;
+      let micAudioCtx = null;
+      let micRaf = null;
+      let micListening = false;
+
+      function triggerSmoke() {
+        candleSmoke.classList.remove('smoke-rise');
+        void candleSmoke.offsetWidth;
+        candleSmoke.classList.add('smoke-rise');
+      }
+
+      function blowOutCandle() {
+        if (!candleLit) return;
+        candleLit = false;
+        candleUnit.classList.add('candle-blown');
+        triggerSmoke();
+        candleMessage.textContent = 'Lilin padam! Semoga semua doa dan harapanmu di usia 35 terkabul. 🤎';
+        blowCandleBtn.innerHTML = '<i data-lucide="flame" class="w-4 h-4"></i><span>Nyalakan Lagi</span>';
+        showToast('Make a wish! Lilin berhasil ditiup 🕯️');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function relightCandle() {
+        candleLit = true;
+        candleUnit.classList.remove('candle-blown');
+        candleMessage.textContent = 'Klik “Tiup Lilin” atau tiup lewat mic untuk membuat permohonan di usia 35.';
+        blowCandleBtn.innerHTML = '<i data-lucide="wind" class="w-4 h-4"></i><span>Tiup Lilin</span>';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function stopMic() {
+        micListening = false;
+        if (micRaf) cancelAnimationFrame(micRaf);
+        if (micStream) {
+          micStream.getTracks().forEach(function (t) { t.stop(); });
+          micStream = null;
+        }
+        if (micAudioCtx && typeof micAudioCtx.close === 'function') {
+          micAudioCtx.close().catch(function () {});
+          micAudioCtx = null;
+        }
+        micBtnLabel.textContent = 'Tiup via Mic';
+      }
+
+      blowCandleBtn.addEventListener('click', function () {
+        if (candleLit) {
+          blowOutCandle();
+        } else {
+          relightCandle();
+        }
+      });
+
+      candleUnit.addEventListener('click', function () {
+        if (candleLit) blowOutCandle();
+      });
+
+      micBlowBtn.addEventListener('click', function () {
+        if (micListening) {
+          stopMic();
+          showToast('Deteksi mikrofon dimatikan');
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('Mikrofon tidak didukung, gunakan tombol Tiup Lilin');
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+          micStream = stream;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          micAudioCtx = new AudioCtx();
+          const source = micAudioCtx.createMediaStreamSource(stream);
+          const analyser = micAudioCtx.createAnalyser();
+          analyser.fftSize = 256;
+          source.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          micListening = true;
+          micBtnLabel.textContent = 'Mendengarkan...';
+          showToast('Coba tiup ke arah mikrofon 💨');
+
+          function monitor() {
+            if (!micListening) return;
+            analyser.getByteFrequencyData(data);
+            let sum = 0;
+            for (let i = 0; i < data.length; i++) sum += data[i];
+            const avg = sum / data.length;
+            if (avg > 62 && candleLit) {
+              blowOutCandle();
+              stopMic();
+              return;
+            }
+            micRaf = requestAnimationFrame(monitor);
+          }
+          monitor();
+        }).catch(function () {
+          showToast('Izin mic ditolak, gunakan tombol Tiup Lilin');
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
